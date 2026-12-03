@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAHAT NG GEMINI - Complete Links</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a1a;color:white;padding:15px}
+h1{text-align:center;font-size:32px;margin:10px}
+h1 span{color:#4285f4}
+#search{width:100%;padding:15px;border-radius:50px;border:none;font-size:16px;margin:10px 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px}
+button{background:#4285f4;color:white;border:none;padding:12px 18px;border-radius:50px;font-weight:bold;cursor:pointer}
+button.active{background:gold;color:black}
+table{width:100%;border-collapse:collapse;background:#151530;border-radius:15px;overflow:hidden;margin:15px 0}
+th{background:#4285f4;padding:12px;text-align:left}
+td{padding:12px;border-bottom:1px solid #333}
+a{color:#8ab4f8;font-weight:bold;text-decoration:none}
+a:hover{color:gold}
+.card{background:#1a1a3a;padding:12px;border-radius:12px;margin:8px 0;border:1px solid #333}
+</style>
+</head>
+<body>
+<h1>🌟 LAHAT NG <span>GEMINI</span> - Complete + Links</h1>
+<p style="text-align:center">Search mo dito: "image" "voice" "game" "notebook" etc.</p>
+<input id="search" placeholder="🔍 Search dito... ex: image, voice, game, notebook" oninput="filterTable()">
+
+<div class="btns">
+<button onclick="speakAI('Hello! Ako si Gemini! Lahat ng links ko nandito!')" class="active">🗣️ AI VOICE</button>
+<button onclick="showAll()">🌐 LAHAT</button>
+<button onclick="filterCat('Model')">🧠 MODELS</button>
+<button onclick="filterCat('Site')">🌐 SITES</button>
+<button onclick="filterCat('App')">📱 APPS</button>
+</div>
+
+<div id="content"></div>
+
+<script>
+let data = [
+["Gemini 4 Carbon","Model","Pinaka-malakas, pang-research","https://gemini.google.com"],
+["Gemini 4 Argon","Model","Pang-malalim reasoning, coding","https://gemini.google.com"],
+["Gemini 4 Hydrogen","Model","Pang-araw-araw, balanced","https://gemini.google.com"],
+["Gemini 4 Neon","Model","Mabilis + matalino","https://gemini.google.com"],
+["Gemini 3.1 Pro","Model","Advanced reasoning","https://gemini.google.com"],
+["Gemini 3.8 Flash","Model","Pang-araw-araw, agent","https://gemini.google.com"],
+["Gemini 3.6 Flash","Model","Stable Flash","https://gemini.google.com"],
+["Gemini 3.5 Flash-Lite","Model","Pinaka-mura","https://gemini.google.com"],
+["Gemini 3.1 Flash-Lite","Model","Low cost","https://gemini.google.com"],
+["Gemini Nano","Model","Nasa phone, offline","https://gemini.google.com"],
+["Gemini Deep Think","Model","Mode, super hirap math","https://gemini.google.com"],
+["Gemini 3.8 Live","Model","Boses, live usap","https://gemini.google.com"],
+["Gemini 3.8 Live Extended","Model","Boses + malalim","https://gemini.google.com"],
+["Gemini 3.8 Flash TTS","Model","Text to speech","https://aistudio.google.com"],
+["Gemini 3.5 Transcribe","Model","Audio to text","https://aistudio.google.com"],
+["Nano Banana 2.1","Model","Gawa / edit image","https://gemini.google.com"],
+["Nano Banana 2","Model","Image mabilis","https://gemini.google.com"],
+["Nano Banana 2 Lite","Model","Image mura","https://gemini.google.com"],
+["Nano Banana Pro","Model","Image 4K, design","https://gemini.google.com"],
+["Gemini Omni Flash","Model","Video","https://aistudio.google.com"],
+["Gemini 2.5 Pro","Model","Lumang flagship","https://aistudio.google.com"],
+["Gemini 2.5 Flash","Model","Lumang mabilis","https://aistudio.google.com"],
+["Gemini 2.5 Flash-Lite","Model","Lumang mura","https://aistudio.google.com"],
+["Gemini 2.0 Flash","Model","Lumang Flash","https://aistudio.google.com"],
+["Gemini 1.5 Pro","Model","Lumang Pro","https://aistudio.google.com"],
+["Gemini 1.5 Flash","Model","Lumang Flash","https://aistudio.google.com"],
+["Gemma 3","Model","Open-source","https://ai.google.dev/gemma"],
+["Gemma 2","Model","Open-source luma","https://ai.google.dev/gemma"],
+["Gemma 1","Model","Open-source pinaka-luma","https://ai.google.dev/gemma"],
+["Gemini App","Site","Main kausap","https://gemini.google.com"],
+["Gemini Notebook","Site","Dating NotebookLM, research","https://notebook.google.com"],
+["Google AI Studio","Site","Try lahat ng model","https://aistudio.google.com"],
+["Gemini API Docs","Site","Developer docs","https://ai.google.dev"],
+["Gemini sa Cloud","Site","Enterprise","https://cloud.google.com/gemini"],
+["Jules","Site","AI Coding Agent","https://jules.google.com"],
+["Gemini CLI","Site","Coding terminal","https://ai.google.dev/gemini-api/docs/cli"],
+["Gemini Code Assist","Site","Coding VS Code","https://cloud.google.com/gemini/docs/codeassist"],
+["Antigravity","Site","Gawa ng app","https://antigravity.google"],
+["Gmail + Gemini","Site","Email","https://mail.google.com"],
+["Docs + Gemini","Site","Sulat","https://docs.google.com"],
+["Sheets + Gemini","Site","Excel","https://sheets.google.com"],
+["Slides + Gemini","Site","Presentation","https://slides.google.com"],
+["Drive + Gemini","Site","Files","https://drive.google.com"],
+["Meet + Gemini","Site","Meeting notes","https://meet.google.com"],
+["Chat + Gemini","Site","Chat","https://chat.google.com"],
+["Google Search AI Mode","Site","AI sa Search","https://google.com"],
+["Google One AI Plans","Site","Presyo Plus/Pro/Ultra","https://one.google.com/about/plans"],
+["Gemini sa Android","App","App Android","https://play.google.com/store/apps/details?id=com.google.android.apps.bard"],
+["Gemini sa iPhone","App","App iPhone","https://apps.apple.com/app/id6477489729"]
+];
+
+function render(list){
+  let html = `<table><tr><th>Pangalan</th><th>Klase</th><th>Para Saan</th><th>Link</th></tr>`;
+  list.forEach(r=>{
+    html += `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td><a href="${r[3]}" target="_blank">OPEN ↗</a></td></tr>`;
+  });
+  html += `</table><p style="text-align:center">Total: ${list.length} links - Lahat legit galing kay Google</p>`;
+  document.getElementById('content').innerHTML = html;
+}
+function filterTable(){
+  let q = document.getElementById('search').value.toLowerCase();
+  render(data.filter(r=>r.join(' ').toLowerCase().includes(q)));
+}
+function filterCat(cat){ render(data.filter(r=>r[1]===cat)); }
+function showAll(){ render(data); }
+function speakAI(t){
+  let u = new SpeechSynthesisUtterance(t); u.lang='fil-PH'; u.rate=1.1;
+  window.speechSynthesis.speak(u);
+}
+render(data);
+</script>
+</body>
+</html>
